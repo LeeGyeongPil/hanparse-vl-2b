@@ -1,0 +1,13 @@
+# 압축본 실행기 단위 테스트(모델 없이 돈다).
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project --with pytest --with pillow python -m pytest -q

@@ -35,6 +35,10 @@
 | `research/LOG.md` | 결정과 판정 기준(실행 전에 적음), 판정 |
 | `research/experiments.md` | 실험마다 설정과 결과 |
 | `research/compression.md` | 압축 형식·기법 정리와 압축본 비교 |
+| `research/plot_goal.py` | 목표 지표 그림(원본 2B · 새 2B · 4B) |
+| `compress/build_gguf.sh` | 합친 모델을 GGUF 8·6·5·4비트로 줄이기 |
+| `compress/gguf_run.py` | GGUF 압축본을 llama.cpp 서버로 평가 쪽마다 실행 |
+| `compress/quant_vllm.py` | 학습 쪽으로 보정해 vLLM 용 8·4비트(GPTQ·AWQ)로 줄이기 |
 
 ## 라이선스와 출처
 
