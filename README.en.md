@@ -8,22 +8,22 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training stages 1-5 are running back to back; stage 1 has been scored. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training stages 1-5 are running back to back; stages 1 and 2 have been scored. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
 <!-- RESULTS:START -->
-Stage 1 of 5 (E-001, 3,000 steps) has been scored. The summed shortfall from the targets fell from 2.673 to 0.144; the 4B is at 0.021. The largest gap is in public-benchmark tables, and 29 of 785 pages still end in repeated text.
+Stage 2 of 5 (E-002, 9,000 steps in total) has been scored. The summed shortfall from the targets went from 2.673 (untrained) to 0.144 (stage 1) to 0.073 (stage 2); the 4B is at 0.021. Seven of nine metrics now pass; press release tables and the public benchmark total do not. 7 of 785 pages end in repeated text.
 
-![Scores of the untrained 2B, 2B E-001 and the 4B on nine target metrics](docs/images/goal.en.png)
+![Scores of the untrained 2B, 2B E-002 and the 4B on nine target metrics](docs/images/goal.en.png)
 
-| Metric | Pages | 2B, untrained (E-000) | 2B (E-001) | 4B (E-027) | Target |
+| Metric | Pages | 2B, untrained (E-000) | 2B (E-002) | 4B (E-027) | Target |
 |---|---|---|---|---|---|
-| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.953 / 0.929 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
-| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.959 / 0.992 | 0.989 / 0.995 | 0.95 |
-| Synthetic handwriting: text | 60 | 0.440 | 0.986 | 0.992 | 0.95 |
-| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.919 / 0.949 | 0.966 / 0.970 | 0.95 |
-| KoOCR-Bench v2 total, without AI Hub-sourced pages | 238 | 0.693 | 0.809 | 0.879 | 0.90 |
+| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.970 / 0.933 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
+| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.958 / 0.988 | 0.989 / 0.995 | 0.95 |
+| Synthetic handwriting: text | 60 | 0.440 | 0.988 | 0.992 | 0.95 |
+| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.956 / 0.962 | 0.966 / 0.970 | 0.95 |
+| KoOCR-Bench v2 total, without AI Hub-sourced pages | 238 | 0.693 | 0.844 | 0.879 | 0.90 |
 <!-- RESULTS:END -->
 
 ## Method
