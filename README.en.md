@@ -8,20 +8,22 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** measuring the untrained 2B baseline, then running training stages 1-5 back to back. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** the untrained 2B baseline is measured; training stages 1-5 are running back to back. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
 <!-- RESULTS:START -->
-No run has been scored yet. The 4B model to compare against (hanparse-vl E-027):
+Only the untrained 2B baseline has been scored so far. The model to compare against is the 4B (hanparse-vl E-027). The untrained 2B got stuck repeating itself on 49 of 785 pages.
 
-| Metric | Pages | 4B (E-027) | Target |
-|---|---|---|---|
-| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.989 / 0.9496 / 1.000 | 0.95 |
-| Two-column minutes: text / reading order | 39 | 0.989 / 0.995 | 0.95 |
-| Synthetic handwriting: text | 60 | 0.992 | 0.95 |
-| Charts: values / description facts | 116 | 0.966 / 0.970 | 0.95 |
-| KoOCR-Bench v2 total, without AI Hub-sourced pages | 238 | 0.879 | 0.90 |
+![Scores of the untrained 2B and the 4B on nine target metrics](docs/images/goal.en.png)
+
+| Metric | Pages | 2B, untrained (E-000) | 4B (E-027) | Target |
+|---|---|---|---|---|
+| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
+| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.989 / 0.995 | 0.95 |
+| Synthetic handwriting: text | 60 | 0.440 | 0.992 | 0.95 |
+| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.966 / 0.970 | 0.95 |
+| KoOCR-Bench v2 total, without AI Hub-sourced pages | 238 | 0.693 | 0.879 | 0.90 |
 <!-- RESULTS:END -->
 
 ## Method
