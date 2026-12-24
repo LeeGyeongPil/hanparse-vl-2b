@@ -8,12 +8,12 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is scored up to E-007; a check on unused pages and compression tests down to 4 bits are running. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is scored up to E-007 and checked on unused pages; compression tests down to 4 bits are running and training run E-009 comes next. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
 <!-- RESULTS:START -->
-The current best is E-007: after the five stages that mirror the 4B (E-001 to E-005), one more pass on weak areas (tables, photographed prints, handwriting, notes, exam sheets) with a larger LoRA (rank 64). The summed shortfall from the targets went 2.673 (untrained), 0.062 (stage 5), 0.041 (E-007); the 4B is at 0.021. Eight of nine metrics pass. The largest gap to the 4B is the public benchmark total (-0.020), right at the 0.02 tolerance fixed in advance, so it is being checked again on 639 pages that were not used to pick the model.
+The current best is E-007: after the five stages that mirror the 4B (E-001 to E-005), one more pass on weak areas (tables, photographed prints, handwriting, notes, exam sheets) with a larger LoRA (rank 64). Eight of nine metrics pass, and every gap to the 4B in the table below is within 0.02. However, on 639 benchmark pages that were not used to pick the model, the total is 0.039 below the 4B (0.834 vs 0.873; 0.838 vs 0.868 on all 877 public pages). The verdict is therefore **not yet on par with the 4B**. Wide tables and exam sheets are the weak spots, and the next training run (E-009) is queued.
 
 ![Scores of the untrained 2B, 2B E-007 and the 4B on nine target metrics](docs/images/goal.en.png)
 
