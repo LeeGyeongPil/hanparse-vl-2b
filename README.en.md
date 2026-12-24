@@ -8,22 +8,22 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training stages 1-5 are done and scored; follow-up experiments E-006 and E-007 are running. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training stages 1-5 and follow-up experiment E-006 are done and scored; E-007 is running. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
 <!-- RESULTS:START -->
-All five stages with the same data and schedule as the 4B are done (24,155 steps in total). The summed shortfall from the targets went 2.673 (untrained), 0.144, 0.073, 0.113, 0.064, 0.062 (stages 1-5); the 4B is at 0.021. Eight of nine metrics pass. The public benchmark total (-0.041) and the minutes text score (-0.029) are still more than 0.02 below the 4B, so by the rule fixed in advance the 2B is **not yet on par with the 4B**. Experiments E-006 and E-007 target the weak spots.
+After the five stages that mirror the 4B (E-001 to E-005), one more pass on weak areas (tables, photographed prints, handwriting, notes, exam sheets) was trained (E-006, 29,303 steps in total). The summed shortfall from the targets went 2.673 (untrained), 0.062 (stage 5), 0.049 (E-006); the 4B is at 0.021. Eight of nine metrics pass, and no page ends in a repetition loop any more. The public benchmark total (-0.027) is now the only metric more than 0.02 below the 4B. By the rule fixed in advance the 2B is still not on par with the 4B. E-007, with a larger LoRA, is running.
 
-![Scores of the untrained 2B, 2B E-005 and the 4B on nine target metrics](docs/images/goal.en.png)
+![Scores of the untrained 2B, 2B E-006 and the 4B on nine target metrics](docs/images/goal.en.png)
 
-| Metric | Pages | 2B, untrained (E-000) | 2B (E-005) | 4B (E-027) | Target |
+| Metric | Pages | 2B, untrained (E-000) | 2B (E-006) | 4B (E-027) | Target |
 |---|---|---|---|---|---|
-| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.970 / 0.954 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
-| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.960 / 0.995 | 0.989 / 0.995 | 0.95 |
-| Synthetic handwriting: text | 60 | 0.440 | 0.990 | 0.992 | 0.95 |
-| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.964 / 0.967 | 0.966 / 0.970 | 0.95 |
-| KoOCR-Bench v2 total, without AI Hub-sourced pages | 238 | 0.693 | 0.838 | 0.879 | 0.90 |
+| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.976 / 0.954 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
+| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.981 / 0.998 | 0.989 / 0.995 | 0.95 |
+| Synthetic handwriting: text | 60 | 0.440 | 0.988 | 0.992 | 0.95 |
+| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.962 / 0.963 | 0.966 / 0.970 | 0.95 |
+| KoOCR-Bench v2 total, without AI Hub-sourced pages | 238 | 0.693 | 0.851 | 0.879 | 0.90 |
 <!-- RESULTS:END -->
 
 ## Method
