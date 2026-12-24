@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 FACTOR = 32
+REPEAT_WINDOW = 12_800  # 되풀이 벌점을 볼 앞 토큰 수. 쪽 하나의 최대 길이라 전체를 본다(서버가 -1 을 받지 않는다)
 
 
 def fit_size(h: int, w: int, max_pixels: int, min_pixels: int = 65536, factor: int = FACTOR) -> tuple[int, int]:
@@ -49,7 +50,7 @@ def payload(url: str, prompt: str, max_tokens: int, penalty: float = 1.0) -> dic
          "temperature": 0, "top_k": 1, "max_tokens": max_tokens, "stream": True, "cache_prompt": False,
          "stream_options": {"include_usage": True}, "chat_template_kwargs": {"enable_thinking": False}}
     if penalty > 1.0:
-        p.update(repeat_penalty=penalty, repeat_last_n=-1)
+        p.update(repeat_penalty=penalty, repeat_last_n=REPEAT_WINDOW)
     return p
 
 

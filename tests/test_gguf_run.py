@@ -44,3 +44,4 @@ def test_payload_is_greedy_and_puts_image_first():
     assert p["temperature"] == 0 and "repeat_penalty" not in p
     assert [c["type"] for c in p["messages"][0]["content"]] == ["image_url", "text"]
     assert payload("data:x", "지시", 10, 1.05)["repeat_penalty"] == 1.05
+    assert payload("data:x", "지시", 10, 1.05)["repeat_last_n"] >= 12_800  # 서버는 음수를 받지 않는다
