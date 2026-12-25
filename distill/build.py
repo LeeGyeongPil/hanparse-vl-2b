@@ -63,7 +63,7 @@ def eval_text(sets: list[str], truth: Path) -> str:
 
 
 def main() -> None:
-    from hanparse_vl.bench import PROMPTS
+    from hanparse_vl.bench import PROMPTS, gt_file
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--pred", required=True)
