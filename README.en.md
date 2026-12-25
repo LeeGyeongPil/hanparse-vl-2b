@@ -46,15 +46,15 @@ E-010 was checked in the same format. The 877-page benchmark total went from 0.8
 <!-- 08B:START -->
 ## 0.8B trial (in progress)
 
-Qwen3.5-0.8B is being trained in the same five stages, with the same data in the same order as the 2B and 4B. These are the scores after stage one. It matches the 2B on press releases and still trails on the public benchmark, charts, minutes and handwriting. The plan is D-009 in [research/LOG.md](research/LOG.md) (in Korean).
+Qwen3.5-0.8B is being trained in the same five stages, with the same data in the same order as the 2B and 4B. These are the scores after stage two. Press releases and reading order are close to the 2B at the same stage; the public benchmark, charts and handwriting still trail. The plan is D-009 in [research/LOG.md](research/LOG.md) (in Korean).
 
-| Metric | 0.8B, untrained | 0.8B E-001 | 2B, same stage | 4B (E-027) |
+| Metric | 0.8B, untrained | 0.8B E-002 | 2B, same stage | 4B (E-027) |
 |---|---|---|---|---|
-| Press releases: text / tables | 0.511 / 0.495 | 0.951 / 0.923 | 0.953 / 0.929 | 0.989 / 0.950 |
-| Minutes: text / reading order | 0.408 / 0.871 | 0.903 / 0.983 | 0.959 / 0.992 | 0.989 / 0.995 |
-| Synthetic handwriting: text | 0.741 | 0.956 | 0.986 | 0.992 |
-| Charts: values / description facts | 0.427 / 0.538 | 0.820 / 0.842 | 0.919 / 0.949 | 0.966 / 0.970 |
-| KoOCR-Bench v2 total (238 pages, without AI Hub) | 0.644 | 0.731 | 0.809 | 0.879 |
+| Press releases: text / tables | 0.511 / 0.495 | 0.960 / 0.935 | 0.970 / 0.933 | 0.989 / 0.950 |
+| Minutes: text / reading order | 0.408 / 0.871 | 0.930 / 0.994 | 0.958 / 0.988 | 0.989 / 0.995 |
+| Synthetic handwriting: text | 0.741 | 0.965 | 0.988 | 0.992 |
+| Charts: values / description facts | 0.427 / 0.538 | 0.862 / 0.905 | 0.956 / 0.962 | 0.966 / 0.970 |
+| KoOCR-Bench v2 total (238 pages, without AI Hub) | 0.644 | 0.789 | 0.844 | 0.879 |
 <!-- 08B:END -->
 
 ## Method
