@@ -8,12 +8,12 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is done up to E-010, judged on par with the 4B by the rule set in advance. The 4-bit build (1.96 GB) has been checked as well. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is done up to E-010 and compression down to 4 bits (1.96 GB); a release is being prepared. Most metrics are within 0.02 of the 4B, but the public benchmark total is about 0.02 lower, so parity with the 4B is **not confirmed**. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
 <!-- RESULTS:START -->
-The current best is E-010. After the five stages that mirror the 4B (E-001 to E-005), one more pass on weak areas with a larger LoRA (rank 64, E-007) was followed by distillation: 1,081 pages never used in training, labeled by the 4B and mixed with ground-truth pages (E-010). The total on all 877 public benchmark pages rose from 0.838 to 0.852, 0.016 below the 4B (0.868). All nine metrics are within 0.02 of the 4B, so by the rule set in advance the verdict is **on par with the 4B**. It is a narrow pass: the benchmark gap has a standard error of 0.006, and general tables and exam sheets are still clearly weaker than the 4B.
+The current best is E-010. After the five stages that mirror the 4B (E-001 to E-005), one more pass on weak areas with a larger LoRA (rank 64, E-007) was followed by distillation: 1,081 pages never used in training, labeled by the 4B and mixed with ground-truth pages (E-010). The total on all 877 public benchmark pages was 0.852, 0.016 below the 4B (0.868), which met the rule set in advance (every metric within 0.02) once. Nearly identical weights prepared for release then scored 0.844 on the same pages, 0.024 below. So the supported claim is **eight metrics within 0.02 of the 4B and a benchmark total about 0.02 lower**; parity is not confirmed. The gain over E-007 (0.838) is 0.006 to 0.013, and the low end is within the error. General tables and exam sheets are clearly weaker than the 4B.
 
 ![Scores of the untrained 2B, 2B E-010 and the 4B on nine target metrics](docs/images/goal.en.png)
 
@@ -24,7 +24,7 @@ The current best is E-010. After the five stages that mirror the 4B (E-001 to E-
 | Synthetic handwriting: text | 60 | 0.440 | 0.989 | 0.992 | 0.95 |
 | Charts: values / description facts | 116 | 0.573 / 0.750 | 0.969 / 0.972 | 0.966 / 0.970 | 0.95 |
 | KoOCR-Bench v2 total, sample (without AI Hub-sourced pages) | 238 | 0.693 | 0.863 | 0.879 | 0.90 |
-| KoOCR-Bench v2 total, all public pages (without AI Hub-sourced pages) | 877 | – | 0.852 | 0.868 | 0.90 |
+| KoOCR-Bench v2 total, all public pages (without AI Hub-sourced pages) | 877 | – | 0.852 (re-measured 0.844) | 0.868 | 0.90 |
 <!-- RESULTS:END -->
 
 ## Compression
@@ -41,7 +41,7 @@ E-007 was compressed down to 4 bits and scored on the same pages. The smallest f
 
 The same model moves by about 0.01 when the arithmetic changes slightly, so small differences between these formats are not a ranking. bf16 was run with vLLM and the GGUF files with llama.cpp; all sizes are GGUF file sizes. The formats were compared on E-007, the base model at that time. Other formats, including 4-bit GPTQ, are covered in [research/compression.md](research/compression.md) (in Korean).
 
-E-010 was checked in the same format. The 877-page benchmark total went from 0.852 to 0.846 and text accuracy on 402 minutes pages from 0.978 to 0.972, both within 0.01. The 4-bit build is 0.022 below the 4B on the benchmark, so the on-par verdict applies only to the uncompressed model.
+E-010 was checked in the same format. The 877-page benchmark total went from 0.852 to 0.846 and text accuracy on 402 minutes pages from 0.978 to 0.972, both within 0.01. The 4-bit build is 0.022 below the 4B on the benchmark.
 
 ## Method
 
