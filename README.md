@@ -8,7 +8,7 @@
 2. 모자란 만큼을 다른 학습 방법으로 메울 수 있는가
 3. 4비트까지 압축해도 점수가 지켜지는가(4비트보다 더 줄이지는 않습니다)
 
-> **상태:** 학습은 E-010 까지, 압축은 4비트(1.96GB)까지 마쳤고 공개를 준비하고 있습니다. 대부분의 지표는 4B 와 0.02 안이지만, 공개 벤치마크 종합은 4B 보다 0.02 안팎 낮아 **4B 에 준한다고 확정하지 못했습니다.** 계획과 판정 기준은 [research/LOG.md](research/LOG.md), 결과는 [research/experiments.md](research/experiments.md), 압축에 쓰는 기법은 [research/compression.md](research/compression.md)에 있습니다.
+> **상태:** 학습은 E-010 까지, 압축은 4비트(1.96GB)까지 마쳤고 공개할 파일도 준비했습니다. 지금은 같은 방법으로 0.8B 를 시험하고 있습니다. 2B 의 지표는 대부분 4B 와 0.02 안이지만, 공개 벤치마크 종합은 4B 보다 0.02 안팎 낮아 **4B 에 준한다고 확정하지 못했습니다.** 계획과 판정 기준은 [research/LOG.md](research/LOG.md), 결과는 [research/experiments.md](research/experiments.md), 압축에 쓰는 기법은 [research/compression.md](research/compression.md)에 있습니다.
 
 ## 지금까지의 결과
 

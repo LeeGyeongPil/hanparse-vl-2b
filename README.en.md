@@ -8,7 +8,7 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is done up to E-010 and compression down to 4 bits (1.96 GB); a release is being prepared. Most metrics are within 0.02 of the 4B, but the public benchmark total is about 0.02 lower, so parity with the 4B is **not confirmed**. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is done up to E-010 and compression down to 4 bits (1.96 GB); the release files are ready. A 0.8B model is now being tested the same way. Most 2B metrics are within 0.02 of the 4B, but the public benchmark total is about 0.02 lower, so parity with the 4B is **not confirmed**. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
