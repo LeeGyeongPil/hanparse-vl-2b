@@ -8,7 +8,7 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is done up to E-010, judged on par with the 4B by the rule set in advance. E-010 is now being compressed to the chosen 4-bit format and checked again. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is done up to E-010, judged on par with the 4B by the rule set in advance. The 4-bit build (1.96 GB) has been checked as well. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
@@ -39,7 +39,9 @@ E-007 was compressed down to 4 bits and scored on the same pages. The smallest f
 | GGUF Q5_K_M | 5 | 2.09 | 0.970 / 0.953 | 0.970 / 0.963 | 0.845 |
 | **GGUF Q4_K_M** | 4 | **1.96** | 0.976 / 0.949 | 0.970 / 0.967 | 0.837 |
 
-The same model moves by about 0.01 when the arithmetic changes slightly, so small differences between these formats are not a ranking. bf16 was run with vLLM and the GGUF files with llama.cpp; all sizes are GGUF file sizes. The formats were compared on E-007, the base model at that time; the new base E-010 is being checked in the chosen format. Other formats, including 4-bit GPTQ, are covered in [research/compression.md](research/compression.md) (in Korean).
+The same model moves by about 0.01 when the arithmetic changes slightly, so small differences between these formats are not a ranking. bf16 was run with vLLM and the GGUF files with llama.cpp; all sizes are GGUF file sizes. The formats were compared on E-007, the base model at that time. Other formats, including 4-bit GPTQ, are covered in [research/compression.md](research/compression.md) (in Korean).
+
+E-010 was checked in the same format. The 877-page benchmark total went from 0.852 to 0.846 and text accuracy on 402 minutes pages from 0.978 to 0.972, both within 0.01. The 4-bit build is 0.022 below the 4B on the benchmark, so the on-par verdict applies only to the uncompressed model.
 
 ## Method
 

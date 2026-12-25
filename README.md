@@ -8,7 +8,7 @@
 2. 모자란 만큼을 다른 학습 방법으로 메울 수 있는가
 3. 4비트까지 압축해도 점수가 지켜지는가(4비트보다 더 줄이지는 않습니다)
 
-> **상태:** 학습은 E-010 까지 마쳤고, 미리 정한 기준으로 4B 에 준한다고 판정했습니다. 지금은 E-010 을 고른 4비트 형식으로 다시 줄여 확인하는 중입니다. 계획과 판정 기준은 [research/LOG.md](research/LOG.md), 결과는 [research/experiments.md](research/experiments.md), 압축에 쓰는 기법은 [research/compression.md](research/compression.md)에 있습니다.
+> **상태:** 학습은 E-010 까지 마쳤고, 미리 정한 기준으로 4B 에 준한다고 판정했습니다. 4비트 압축본(1.96GB)도 확인을 마쳤습니다. 계획과 판정 기준은 [research/LOG.md](research/LOG.md), 결과는 [research/experiments.md](research/experiments.md), 압축에 쓰는 기법은 [research/compression.md](research/compression.md)에 있습니다.
 
 ## 지금까지의 결과
 
@@ -39,7 +39,9 @@ E-007 을 4비트까지 줄여 같은 쪽으로 쟀습니다. 목표 지표가 �
 | GGUF Q5_K_M | 5 | 2.09 | 0.970 / 0.953 | 0.970 / 0.963 | 0.845 |
 | **GGUF Q4_K_M** | 4 | **1.96** | 0.976 / 0.949 | 0.970 / 0.967 | 0.837 |
 
-같은 모델도 계산 방식에 따라 0.01 안팎으로 흔들리므로 이 형식들 사이의 작은 차이는 우열이 아닙니다. bf16 은 vLLM, GGUF 는 llama.cpp 로 쟀고, 크기는 모두 GGUF 파일 기준입니다. 형식을 고를 때의 기준 모델인 E-007 로 쟀고, 새 기준 E-010 도 고른 형식으로 확인합니다. 4비트 GPTQ 를 비롯한 나머지 형식과 방법은 [research/compression.md](research/compression.md)에 있습니다.
+같은 모델도 계산 방식에 따라 0.01 안팎으로 흔들리므로 이 형식들 사이의 작은 차이는 우열이 아닙니다. bf16 은 vLLM, GGUF 는 llama.cpp 로 쟀고, 크기는 모두 GGUF 파일 기준입니다. 형식은 당시 기준 모델인 E-007 로 골랐습니다. 4비트 GPTQ 를 비롯한 나머지 형식과 방법은 [research/compression.md](research/compression.md)에 있습니다.
+
+E-010 도 같은 형식으로 줄여 확인했습니다. 공개 벤치마크 877쪽 종합은 0.852 → 0.846, 회의록 402쪽 글자는 0.978 → 0.972 로 잃은 폭이 0.01 안입니다. 그래도 4비트판과 4B 의 벤치마크 차이는 0.022 라, 4B 에 준한다는 판정은 압축하지 않은 모델에만 해당합니다.
 
 ## 학습 방법
 
