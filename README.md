@@ -8,7 +8,7 @@
 2. 모자란 만큼을 다른 학습 방법으로 메울 수 있는가
 3. 4비트까지 압축해도 점수가 지켜지는가(4비트보다 더 줄이지는 않습니다)
 
-> **상태:** 학습은 E-007 까지 채점하고 안 써 본 쪽으로 확인까지 마쳤습니다. 4비트까지의 압축 시험도 마쳤고, 전체 자료를 한 바퀴 더 학습한 E-009 는 나아지지 않아, 다음으로 4B 의 답을 배우는 증류(E-010)를 준비합니다. 계획과 판정 기준은 [research/LOG.md](research/LOG.md), 결과는 [research/experiments.md](research/experiments.md), 압축에 쓰는 기법은 [research/compression.md](research/compression.md)에 있습니다.
+> **상태:** 학습은 E-007 까지 채점하고 안 써 본 쪽으로 확인까지 마쳤습니다. 4비트까지의 압축 시험도 마쳤고, 전체 자료를 한 바퀴 더 학습한 E-009 는 나아지지 않아, 4B 의 답을 배우는 증류(E-010)를 학습해 KoOCR 877쪽을 채점하는 중입니다. 계획과 판정 기준은 [research/LOG.md](research/LOG.md), 결과는 [research/experiments.md](research/experiments.md), 압축에 쓰는 기법은 [research/compression.md](research/compression.md)에 있습니다.
 
 ## 지금까지의 결과
 

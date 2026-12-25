@@ -8,7 +8,7 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is scored up to E-007 and checked on unused pages; compression tests down to 4 bits are done, a second pass over the full training set (E-009) brought no gain, and distillation from the 4B (E-010) is being prepared. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is scored up to E-007 and checked on unused pages; compression tests down to 4 bits are done, a second pass over the full training set (E-009) brought no gain, and a run distilled from the 4B (E-010) is being scored on all 877 KoOCR pages. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
