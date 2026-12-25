@@ -27,7 +27,7 @@ METRICS = [
     ("hw2", "text_1mCER", "손글씨 글자", "handwriting text", 0.95),
     ("chart2", "chart_value_acc", "차트 수치", "chart values", 0.95),
     ("chart2", "desc_fact_acc", "차트 설명 사실", "chart description facts", 0.95),
-    ("koocr_s20", "koocr", "공개 벤치마크 종합\n(AI Hub 출처 쪽 제외)", "KoOCR-Bench total\n(no AI Hub-sourced pages)", 0.90),
+    ("koocr_s20", "koocr", "공개 벤치마크 종합, 238쪽 표본\n(AI Hub 출처 쪽 제외)", "KoOCR-Bench total, 238-page sample\n(no AI Hub-sourced pages)", 0.90),
 ]
 
 
