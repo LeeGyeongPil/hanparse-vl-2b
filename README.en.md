@@ -66,7 +66,7 @@ It was compressed down to 4 bits, but only **8-bit (1.02 GB)** kept every target
 | GGUF Q5_K_M | 0.79 | 0.969 / 0.949 | 0.937 | 0.926 / 0.908 | 0.789 |
 | GGUF Q4_K_M | 0.74 | 0.967 / 0.936 | 0.943 | 0.911 / 0.879 | 0.779 |
 
-If 2 GB is affordable, the 4-bit 2B build (1.96 GB) is more accurate.
+If 2 GB is affordable, use the 4-bit 2B build (1.96 GB). It matches or beats the 8-bit 0.8B on every target metric except reading order on minutes, by 0.05 on charts and 0.09 on the public benchmark.
 <!-- 08B:END -->
 
 ## Method
