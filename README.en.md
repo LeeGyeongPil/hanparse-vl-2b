@@ -46,15 +46,15 @@ E-010 was checked in the same format. The 877-page benchmark total went from 0.8
 <!-- 08B:START -->
 ## 0.8B trial (in progress)
 
-Qwen3.5-0.8B is being trained in the same five stages, with the same data in the same order as the 2B and 4B. These are the scores after stage four. Reading order is close to the 2B and 4B; everything else trails, with the largest gaps on charts and the public benchmark. Taken together, the scores have not clearly improved since stage two. The plan is D-009 in [research/LOG.md](research/LOG.md) (in Korean).
+Qwen3.5-0.8B went through the same five stages, with the same data in the same order as the 2B and 4B. It is far better than the untrained model but not on par with the 4B: every target metric except reading order is more than 0.02 below it, and taken together the scores have not improved since stage two. One more run with a larger adapter (rank 64) is under way. The reasons and the pass criteria are in D-010 of [research/LOG.md](research/LOG.md) (in Korean).
 
-| Metric | 0.8B, untrained | 0.8B E-004 | 2B, same stage | 4B (E-027) |
+| Metric | 0.8B, untrained | 0.8B E-005 | 2B, same stage | 4B (E-027) |
 |---|---|---|---|---|
-| Press releases: text / tables | 0.511 / 0.495 | 0.961 / 0.915 | 0.976 / 0.949 | 0.989 / 0.950 |
-| Minutes: text / reading order | 0.408 / 0.871 | 0.936 / 0.994 | 0.959 / 0.976 | 0.989 / 0.995 |
-| Synthetic handwriting: text | 0.741 | 0.969 | 0.989 | 0.992 |
-| Charts: values / description facts | 0.427 / 0.538 | 0.871 / 0.894 | 0.960 / 0.957 | 0.966 / 0.970 |
-| KoOCR-Bench v2 total (238 pages, without AI Hub) | 0.644 | 0.789 | 0.837 | 0.879 |
+| Press releases: text / tables | 0.511 / 0.495 | 0.950 / 0.894 | 0.970 / 0.954 | 0.989 / 0.950 |
+| Minutes: text / reading order | 0.408 / 0.871 | 0.928 / 0.997 | 0.960 / 0.995 | 0.989 / 0.995 |
+| Synthetic handwriting: text | 0.741 | 0.971 | 0.990 | 0.992 |
+| Charts: values / description facts | 0.427 / 0.538 | 0.877 / 0.893 | 0.964 / 0.967 | 0.966 / 0.970 |
+| KoOCR-Bench v2 total (238 pages, without AI Hub) | 0.644 | 0.789 | 0.838 | 0.879 |
 <!-- 08B:END -->
 
 ## Method
