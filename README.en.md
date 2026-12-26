@@ -8,7 +8,7 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is done up to E-010 and compression down to 4 bits (1.96 GB); the release files are ready. A 0.8B model is now being tested the same way. Most 2B metrics are within 0.02 of the 4B, but the public benchmark total is about 0.02 lower, so parity with the 4B is **not confirmed**. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is done up to E-010 and compression down to 4 bits (1.96 GB); the release files are ready. A 0.8B model tested the same way fell short of both the 4B and the 2B. Most 2B metrics are within 0.02 of the 4B, but the public benchmark total is about 0.02 lower, so parity with the 4B is **not confirmed**. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
@@ -44,9 +44,9 @@ The same model moves by about 0.01 when the arithmetic changes slightly, so smal
 E-010 was checked in the same format. The 877-page benchmark total went from 0.852 to 0.846 and text accuracy on 402 minutes pages from 0.978 to 0.972, both within 0.01. The 4-bit build is 0.022 below the 4B on the benchmark.
 
 <!-- 08B:START -->
-## 0.8B trial (in progress)
+## 0.8B trial
 
-Qwen3.5-0.8B went through the same five stages, with the same data in the same order as the 2B and 4B, plus one more pass with a larger adapter (rank 64). **It is not on par with the 4B:** press releases, minutes and handwriting are 0.01–0.03 lower, charts 0.06, and the public benchmark 0.11. Training stops here, and the model is now being compressed down to 4-bit. The reasons are in D-010 and D-011 of [research/LOG.md](research/LOG.md) (in Korean).
+Qwen3.5-0.8B went through the same five stages, with the same data in the same order as the 2B and 4B, plus one more pass with a larger adapter (rank 64). **It is not on par with the 4B:** press releases, minutes and handwriting are 0.01–0.03 lower, charts 0.06, and the public benchmark 0.11. The decisions are in D-010 to D-013 of [research/LOG.md](research/LOG.md) (in Korean).
 
 | Metric | 0.8B, untrained | 0.8B E-006 | 2B, same stage | 4B (E-027) |
 |---|---|---|---|---|
@@ -55,6 +55,18 @@ Qwen3.5-0.8B went through the same five stages, with the same data in the same o
 | Synthetic handwriting: text | 0.741 | 0.974 | 0.991 | 0.992 |
 | Charts: values / description facts | 0.427 / 0.538 | 0.906 / 0.911 | 0.966 / 0.970 | 0.966 / 0.970 |
 | KoOCR-Bench v2 total (238 pages, without AI Hub) | 0.644 | 0.773 | 0.859 | 0.879 |
+
+It was compressed down to 4 bits, but only **8-bit (1.02 GB)** kept every target metric within 0.01. The 2B passed the same rule at 4 bits. The 6-bit build missed on one metric, chart description facts, by an amount within the error.
+
+| Format | Size (GB, incl. image encoder) | Press releases: text / tables | Minutes: text (402 pages) | Charts: values / facts | KoOCR total (238 pages) |
+|---|---|---|---|---|---|
+| bf16 | 1.73 | 0.971 / 0.951 | 0.954 | 0.921 / 0.922 | 0.781 |
+| **GGUF Q8_0** | **1.02** | 0.967 / 0.945 | 0.961 | 0.918 / 0.925 | 0.775 |
+| GGUF Q6_K | 0.84 | 0.969 / 0.949 | 0.958 | 0.911 / 0.907 | 0.784 |
+| GGUF Q5_K_M | 0.79 | 0.969 / 0.949 | 0.937 | 0.926 / 0.908 | 0.789 |
+| GGUF Q4_K_M | 0.74 | 0.967 / 0.936 | 0.943 | 0.911 / 0.879 | 0.779 |
+
+If 2 GB is affordable, the 4-bit 2B build (1.96 GB) is more accurate.
 <!-- 08B:END -->
 
 ## Method
