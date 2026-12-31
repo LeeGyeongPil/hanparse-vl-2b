@@ -49,3 +49,5 @@ def test_only_train_split_and_condition():
 def test_reward_wants_formulas_inside_dollars():
     gt = "1. $\\frac{1}{2}$의 값은?"
     assert reward(gt, gt) == 1.0 and reward(gt.replace("$", ""), gt) < 0.6
+    assert reward("1. $\\frac{ 1 }{2}$의 값은?", gt) == 1.0
+    assert reward("① $4$ $x$", "① 4 $x$") > 0.9

@@ -206,6 +206,7 @@ def sub(a, b): return f"<msub>{a[0]}{b[0]}</msub>", f"{a[1]}_{b[1] if len(b[1]) 
 def frac(a, b): return f"<mfrac>{a[0]}{b[0]}</mfrac>", f"\\frac{{{a[1]}}}{{{b[1]}}}"
 def sqrt(a): return f"<msqrt>{a[0]}</msqrt>", f"\\sqrt{{{a[1]}}}"
 def logb(a): return f"<msub><mi>log</mi><mn>{a}</mn></msub>", f"\\log_{{{a}}}"
+def prime(f): return f"<msup><mi>{f}</mi><mo>′</mo></msup>", f + "'"
 def par(a): return seq(op("("), a, op(")"))
 def brace(a): return f"<mrow><mo>{{</mo>{a[0]}<mo>}}</mo></mrow>", f"\\{{{a[1]}\\}}"
 def lim(v, to, body): return f"<mrow><munder><mi>lim</mi><mrow>{v[0]}<mo>→</mo>{to[0]}</mrow></munder>{body[0]}</mrow>", f"\\lim_{{{v[1]}\\to {to[1]}}}{body[1]}"
@@ -254,7 +255,7 @@ def question(r):
         lambda: ["등비수열 ", brace(an(n)), "이 ", seq(an(mn(2)), op("="), mn(a)), ", ", seq(an(mn(4)), op("="), mn(a * b)), "를 만족시킬 때, ", an(mn(m)), "의 값은?"],
         lambda: ["곡선 ", seq(mi("y"), op("="), poly(r, deg=3)), " 위의 점 ", par(seq(mn(b), op(","), mn(a))), "에서의 접선의 기울기는?"],
         lambda: [lim(n, op("∞"), frac(seq(mn(a), sup(n, mn(2)), op("+"), n), sqrt(seq(sup(n, mn(4)), op("+"), mn(b))))), "의 값은?"],
-        lambda: ["다항함수 ", fx, "가 모든 실수 ", x, "에 대하여 ", seq(sup(mi(f), op("'")), par(x), op("="), poly(r, deg=2)), "이고 ", seq(fn(f, par(mn(0))), op("="), mn(b)), "일 때, ", fn(f, par(mn(a))), "의 값을 구하시오."],
+        lambda: ["다항함수 ", fx, "가 모든 실수 ", x, "에 대하여 ", seq(prime(f), par(x), op("="), poly(r, deg=2)), "이고 ", seq(fn(f, par(mn(0))), op("="), mn(b)), "일 때, ", fn(f, par(mn(a))), "의 값을 구하시오."],
         lambda: ["두 사건 ", mi("A"), ", ", mi("B"), "가 서로 독립이고 ", seq(fn("P", par(mi("A"))), op("="), frac(mn(1), mn(a))), "일 때, ", fn("P", par(seq(mi("A"), ("<mo>∩</mo>", "\\cap "), mi("B")))), "의 값은?"],
         lambda: ["좌표평면 위의 두 점 A", par(seq(mn(a), op(","), mn(b))), ", B", par(seq(mn(b), op(","), sqrt(mn(a)))), "에 대하여 선분 AB의 길이는?"],
     ]

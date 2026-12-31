@@ -17,15 +17,16 @@ from pathlib import Path
 def read(md: str) -> tuple[str, list]:
     """(채점할 글자, 표들)."""
     from hanparse_vl import bench as b
-    md = b.md_tables_to_html(b.DESC.sub("", md))
+    md = re.sub(r"\$\s*(-?[\d.,]+)\s*\$", r"\1", b.md_tables_to_html(b.DESC.sub("", md)))  # 숫자뿐인 $4$ 는 4 와 같게
     text = b.plain(b.FIG_INNER.sub(lambda m: "\n" + m.group(1) + "\n", md))
     tp = b.TableParser(); tp.feed(b.FIG.sub("", md))
     return text, [t for t in tp.tables if t]
 
 
 def formulas(md: str) -> str:
-    """$…$ 안의 글만 이은 것(띄어쓰기는 보지 않는다)."""
-    return "|".join(re.sub(r"\s+", "", m) for m in re.findall(r"\$+([^$]+)\$+", md))
+    """$…$ 안의 글만 이은 것. 띄어쓰기는 보지 않고, 숫자뿐인 것은 $ 가 있으나 없으나 같게 본다."""
+    ms = (re.sub(r"\s+", "", m) for m in re.findall(r"\$+([^$]+)\$+", md))
+    return "|".join(m for m in ms if not re.fullmatch(r"-?[\d.,]+", m))
 
 
 def reward(md: str, gt: str) -> float:
@@ -63,6 +64,7 @@ def choose(outs: list[dict], good: float, gap: float) -> dict | None:
 
 def grade(line: str) -> dict:
     r = json.loads(line); memo = {}
+    r["gt"] = r["gt"].replace("^'", "'")  # 처음 만든 쪽의 도함수 표기 g^'(x) 를 g'(x) 로 바로잡는다(D-016)
     for o in r["outs"]:
         if o["text"] not in memo:
             memo[o["text"]] = round(reward(o["text"], r["gt"]), 4)
