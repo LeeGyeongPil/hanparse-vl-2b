@@ -3,12 +3,13 @@
   PYTHONPATH=.:../hanparse-vl-2b python -m prefer.pairs --samples data/dpo1/samples.jsonl --out data/dpo1/pairs.jsonl
 
 - 점수: 글자(그림 속 글자 포함, 설명 문장 제외) 일치율. 정답에 표가 있으면 글자와 표 TEDS 의 평균.
+  정답에 수식($…$)이 있으면 거기에 수식 일치율을 평균에 더한다. $ 로 감싸지 않은 수식은 없는 것으로 본다(D-016).
 - 못한 답: 가장 낮은 답. 나은 답: 가장 높은 답이 --good 이상이면 그 답, 아니면 정답 글.
 - 두 점수의 차이가 --gap 보다 작은 쪽은 배울 것이 없으므로 뺀다.
 """
 from __future__ import annotations
 
-import argparse, collections, json, os
+import argparse, collections, json, os, re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -22,14 +23,22 @@ def read(md: str) -> tuple[str, list]:
     return text, [t for t in tp.tables if t]
 
 
+def formulas(md: str) -> str:
+    """$…$ 안의 글만 이은 것(띄어쓰기는 보지 않는다)."""
+    return "|".join(re.sub(r"\s+", "", m) for m in re.findall(r"\$+([^$]+)\$+", md))
+
+
 def reward(md: str, gt: str) -> float:
     from rapidfuzz import fuzz
     from rapidfuzz.distance import Levenshtein
     from hanparse_vl.bench import teds
     (pt, pred), (gtt, want) = read(md), read(gt)
     text = max(0.0, 1 - Levenshtein.distance(pt, gtt) / max(len(gtt), 1))
+    got = [text]
+    if formulas(gt):
+        got.append(Levenshtein.normalized_similarity(formulas(md), formulas(gt)))
     if not want:
-        return text
+        return sum(got) / len(got)
     flat = lambda t: "".join(c[0] for row in t for c in row)
     scores, used = [], set()
     for g in want:
@@ -38,7 +47,8 @@ def reward(md: str, gt: str) -> float:
             i = max(cand)[1]; used.add(i); scores.append(teds(pred[i], g))
         else:
             scores.append(0.0)
-    return (text + sum(scores) / len(scores)) / 2
+    got.append(sum(scores) / len(scores))
+    return sum(got) / len(got)
 
 
 def choose(outs: list[dict], good: float, gap: float) -> dict | None:

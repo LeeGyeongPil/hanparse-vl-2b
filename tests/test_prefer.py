@@ -44,3 +44,8 @@ def test_only_train_split_and_condition():
     rows = [{"id": str(i), "target_md": "<table></table>" if i % 2 else "글"} for i in range(10)]
     assert len(pick(rows, 3, "table")) == 3 and all("<table" in r["target_md"] for r in pick(rows, 9, "table"))
     assert pick(rows, 4) == pick(rows[::-1], 4)
+
+
+def test_reward_wants_formulas_inside_dollars():
+    gt = "1. $\\frac{1}{2}$의 값은?"
+    assert reward(gt, gt) == 1.0 and reward(gt.replace("$", ""), gt) < 0.6
