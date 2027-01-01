@@ -8,23 +8,29 @@
 2. Can other training methods close the remaining gap?
 3. Do the scores hold after compression down to 4 bits? (We do not go below 4 bits.)
 
-> **Status:** training is done up to E-010 and compression down to 4 bits (1.96 GB); the release files are ready. A 0.8B model tested the same way fell short of both the 4B and the 2B. Most 2B metrics are within 0.02 of the 4B, but the public benchmark total is about 0.02 lower, so parity with the 4B is **not confirmed**. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
+> **Status:** training is done up to E-013. All nine target metrics of the 2B are within 0.02 of the 4B, so it **meets the parity rule set in advance**. General tables are still a little over 0.03 lower, and part of the gain may be specific to this benchmark (see below). The 4-bit build (1.96 GB) and the release files were made from E-010; E-013 has not been compressed yet. A 0.8B model tested the same way fell short of both the 4B and the 2B. Plans and pass/fail rules are in [research/LOG.md](research/LOG.md), results in [research/experiments.md](research/experiments.md) and compression notes in [research/compression.md](research/compression.md) (all in Korean).
 
 ## Results so far
 
 <!-- RESULTS:START -->
-The current best is E-010. After the five stages that mirror the 4B (E-001 to E-005), one more pass on weak areas with a larger LoRA (rank 64, E-007) was followed by distillation: 1,081 pages never used in training, labeled by the 4B and mixed with ground-truth pages (E-010). The total on all 877 public benchmark pages was 0.852, 0.016 below the 4B (0.868), which met the rule set in advance (every metric within 0.02) once. Nearly identical weights prepared for release then scored 0.844 on the same pages, 0.024 below. So the supported claim is **eight metrics within 0.02 of the 4B and a benchmark total about 0.02 lower**; parity is not confirmed. The gain over E-007 (0.838) is 0.006 to 0.013, and the low end is within the error. General tables and exam sheets are clearly weaker than the 4B. Averaging the weights of E-007, E-009 and E-010 (E-011) did not help (0.842 on the 877-page benchmark). DPO on pairs of better and worse sampled answers (E-012) improved exam sheets and repetition but hurt handwriting, also ending at 0.842. Training on newly drawn pages shaped like the model's weak spots (E-013) is being tested now.
+The current best is E-013. After the five stages that mirror the 4B (E-001 to E-005) came one more pass on weak areas with a larger LoRA (rank 64, E-007), then distillation with 1,081 pages never used in training and labeled by the 4B (E-010), and then training on 1,995 newly drawn pages shaped like the model's weak spots, mixed with earlier data (E-013).
 
-![Scores of the untrained 2B, 2B E-010 and the 4B on nine target metrics](docs/images/goal.en.png)
+The total on all 877 public benchmark pages was 0.859 and 0.862 in two runs, above E-010 (0.852 and 0.844) and within 0.01 of the 4B (0.868). The other eight metrics are also within 0.02 of the 4B. The three targeted areas (general tables, statistics tables and exam sheets) all improved; official gazettes and real-world document photos got slightly worse.
 
-| Metric | Pages | 2B, untrained (E-000) | 2B (E-010) | 4B (E-027) | Target |
+Read these numbers with care. The new pages were designed after looking at the layouts the model got wrong on this benchmark. No benchmark page or answer was used for training, but part of the gain may be specific to this benchmark. The 877 pages have also been used to choose between several models, so scores on unseen documents may be lower.
+
+Two other methods tried at the same time ended at 0.842 and were not adopted. Averaging the weights of three models (E-011) hurt tables. DPO on better and worse sampled answers (E-012) improved exam sheets and repetition but hurt handwriting.
+
+![Scores of the untrained 2B, 2B E-013 and the 4B on nine target metrics](docs/images/goal.en.png)
+
+| Metric | Pages | 2B, untrained (E-000) | 2B (E-013) | 4B (E-027) | Target |
 |---|---|---|---|---|---|
-| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.978 / 0.949 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
-| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.982 / 0.993 | 0.989 / 0.995 | 0.95 |
+| Press releases: text (1-CER) / table TEDS / reading order | 272 | 0.533 / 0.525 / 1.000 | 0.981 / 0.957 / 1.000 | 0.989 / 0.9496 / 1.000 | 0.95 |
+| Two-column minutes: text / reading order | 39 | 0.533 / 0.832 | 0.981 / 0.997 | 0.989 / 0.995 | 0.95 |
 | Synthetic handwriting: text | 60 | 0.440 | 0.989 | 0.992 | 0.95 |
-| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.969 / 0.972 | 0.966 / 0.970 | 0.95 |
-| KoOCR-Bench v2 total, sample (without AI Hub-sourced pages) | 238 | 0.693 | 0.863 | 0.879 | 0.90 |
-| KoOCR-Bench v2 total, all public pages (without AI Hub-sourced pages) | 877 | – | 0.852 (re-measured 0.844) | 0.868 | 0.90 |
+| Charts: values / description facts | 116 | 0.573 / 0.750 | 0.970 / 0.969 | 0.966 / 0.970 | 0.95 |
+| KoOCR-Bench v2 total, sample (without AI Hub-sourced pages) | 238 | 0.693 | 0.867 (re-measured 0.873) | 0.879 | 0.90 |
+| KoOCR-Bench v2 total, all public pages (without AI Hub-sourced pages) | 877 | – | 0.859 (re-measured 0.862) | 0.868 | 0.90 |
 <!-- RESULTS:END -->
 
 ## Compression
@@ -41,7 +47,7 @@ E-007 was compressed down to 4 bits and scored on the same pages. The smallest f
 
 The same model moves by about 0.01 when the arithmetic changes slightly, so small differences between these formats are not a ranking. bf16 was run with vLLM and the GGUF files with llama.cpp; all sizes are GGUF file sizes. The formats were compared on E-007, the base model at that time. Other formats, including 4-bit GPTQ, are covered in [research/compression.md](research/compression.md) (in Korean).
 
-E-010 was checked in the same format. The 877-page benchmark total went from 0.852 to 0.846 and text accuracy on 402 minutes pages from 0.978 to 0.972, both within 0.01. The 4-bit build is 0.022 below the 4B on the benchmark.
+E-010 was checked in the same format. The 877-page benchmark total went from 0.852 to 0.846 and text accuracy on 402 minutes pages from 0.978 to 0.972, both within 0.01. The 4-bit build is 0.022 below the 4B on the benchmark. E-013 has not been compressed yet.
 
 <!-- 08B:START -->
 ## 0.8B trial
