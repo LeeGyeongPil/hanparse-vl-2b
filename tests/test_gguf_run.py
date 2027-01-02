@@ -45,3 +45,18 @@ def test_payload_is_greedy_and_puts_image_first():
     assert [c["type"] for c in p["messages"][0]["content"]] == ["image_url", "text"]
     assert payload("data:x", "지시", 10, 1.05)["repeat_penalty"] == 1.05
     assert payload("data:x", "지시", 10, 1.05)["repeat_last_n"] >= 12_800  # 서버는 음수를 받지 않는다
+
+
+def test_looping_page_is_read_again_at_smaller_scales(monkeypatch):
+    from types import SimpleNamespace
+
+    from compress import gguf_run
+    seen = []
+    monkeypatch.setattr(gguf_run, "image_url", lambda path, mp, scale=1.0: str(scale))
+    def ask(base, body):
+        u = body["messages"][0]["content"][0]["image_url"]["url"]; seen.append(u)
+        return {"text": u, "looped": u != "0.8", "n": 1, "prompt_tokens": 1, "finish": "stop"}
+    monkeypatch.setattr(gguf_run, "ask", ask)
+    a = SimpleNamespace(max_pixels=1, max_tokens=1, retry_loops=1.05, retry_scales=[0.9, 0.8, 0.7], fix_rowspans=False)
+    text, st = gguf_run.one("", {"id": "p", "image": "x"}, "", a)
+    assert seen == ["1.0", "1.0", "0.9", "0.8"] and text == "0.8" and st["scale"] == 0.8 and not st["loop_stop"]

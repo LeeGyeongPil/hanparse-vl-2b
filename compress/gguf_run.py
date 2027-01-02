@@ -7,6 +7,7 @@
 - 프롬프트는 [쪽 이미지, 지시문], 생각 끔, 탐욕 생성. 이미지는 보내기 전에 학습·vLLM 평가와 같은 규칙으로 줄여
   (32의 배수, 화소 상한) 서버가 다시 줄이지 않게 한다.
 - 답을 흘려 받으면서 64토큰마다 되풀이를 확인하고, 걸리면 요청을 끊는다. 끊긴 쪽은 repeat_penalty 로 한 번 더 만든다.
+- --retry-scales 0.9 0.8: 그래도 되풀이로 남으면 그림을 이 배율로 줄여 차례로 다시 읽는다(D-018). --fix-rowspans: 넘치는 세로 병합을 줄인다.
 - 이미 만든 쪽은 건너뛴다(이어하기).
 """
 from __future__ import annotations
@@ -33,11 +34,12 @@ def fit_size(h: int, w: int, max_pixels: int, min_pixels: int = 65536, factor: i
     return nh, nw
 
 
-def image_url(path: str, max_pixels: int) -> str:
+def image_url(path: str, max_pixels: int, scale: float = 1.0) -> str:
     from PIL import Image
     with Image.open(path) as im:
         im = im.convert("RGB")
-        h, w = fit_size(im.height, im.width, max_pixels)
+        k = scale * min(1.0, math.sqrt(max_pixels / (im.height * im.width))) if scale != 1.0 else 1.0
+        h, w = fit_size(round(im.height * k), round(im.width * k), max_pixels)
         if (h, w) != (im.height, im.width):
             im = im.resize((w, h), Image.BICUBIC)
         buf = io.BytesIO(); im.save(buf, "PNG", compress_level=1)
@@ -107,9 +109,18 @@ def one(base: str, pg: dict, prompt: str, a) -> tuple[str, dict]:
         r2 = ask(base, payload(url, prompt, a.max_tokens, a.retry_loops))
         if not r2["looped"] or len(r2["text"]) > len(r["text"]):
             r, retry = r2, True
+    used = None
+    for scale in a.retry_scales if r["looped"] else []:
+        r3 = ask(base, payload(image_url(pg["image"], a.max_pixels, scale), prompt, a.max_tokens))
+        if not r3["looped"]:
+            r, used = r3, scale
+            break
+    if a.fix_rowspans:
+        from hanparse_vl.loop import fix_rowspans
+        r["text"] = fix_rowspans(r["text"])
     return r["text"], {"id": pg["id"], "sec": round(time.time() - t0, 1), "prompt_tokens": r["prompt_tokens"],
                        "generation_tokens": r["n"], "hit_max": r["finish"] == "length", "loop_stop": r["looped"],
-                       "chars": len(r["text"]), "loop_first": first, "retry": retry}
+                       "chars": len(r["text"]), "loop_first": first, "retry": retry, **({"scale": used} if used else {})}
 
 
 def wait_ready(base: str, proc, sec: int = 180) -> None:
@@ -136,6 +147,7 @@ def main() -> None:
     ap.add_argument("--ctx", type=int, default=12800, help="쪽 하나의 최대 길이"); ap.add_argument("--parallel", type=int, default=6)
     ap.add_argument("--retry-loops", type=float, default=1.05); ap.add_argument("--port", type=int, default=8099)
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--ngl", type=int, default=99, help="GPU 에 올릴 층 수(0 = CPU)")
+    ap.add_argument("--retry-scales", type=float, nargs="*", default=[]); ap.add_argument("--fix-rowspans", action="store_true")
     a = ap.parse_args()
 
     from hanparse_vl.bench import PROMPTS, gt_file, pred_dir
