@@ -21,6 +21,8 @@ Read these numbers with care. The new pages were designed after looking at the l
 
 Two other methods tried at the same time ended at 0.842 and were not adopted. Averaging the weights of three models (E-011) hurt tables. DPO on better and worse sampled answers (E-012) improved exam sheets and repetition but hurt handwriting.
 
+Next, E-014 was trained on more new table layouts. Tables improved (0.846 to 0.862), but three handwriting pages were answered with empty figure blocks, so the total stayed at 0.858 and E-013 remains the best. A change at run time, with no training, did help: re-reading only the pages that loop or come out in an odd form, using a slightly smaller image, lifts E-013 to 0.864 and 0.865. The 4B has not been run this way yet, so the table below does not include it. E-015, which also trains the image encoder, is in progress.
+
 ![Scores of the untrained 2B, 2B E-013 and the 4B on nine target metrics](docs/images/goal.en.png)
 
 | Metric | Pages | 2B, untrained (E-000) | 2B (E-013) | 4B (E-027) | Target |
