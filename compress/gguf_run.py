@@ -110,9 +110,11 @@ def one(base: str, pg: dict, prompt: str, a) -> tuple[str, dict]:
         if not r2["looped"] or len(r2["text"]) > len(r["text"]):
             r, retry = r2, True
     used = None
-    for scale in a.retry_scales if r["looped"] else []:
+    if a.retry_scales:
+        from hanparse_vl.loop import odd_answer
+    for scale in a.retry_scales if r["looped"] or a.retry_scales and odd_answer(r["text"]) else []:
         r3 = ask(base, payload(image_url(pg["image"], a.max_pixels, scale), prompt, a.max_tokens))
-        if not r3["looped"]:
+        if not r3["looped"] and not odd_answer(r3["text"]):
             r, used = r3, scale
             break
     if a.fix_rowspans:
