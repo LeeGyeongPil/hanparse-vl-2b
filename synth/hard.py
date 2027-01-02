@@ -383,9 +383,17 @@ const over=()=>[f,...f.querySelectorAll('.col')].some(e=>e.scrollHeight>e.client
 while(over()&&s>9.5){s-=.5;p.style.fontSize=s+'px'}if(over())f.innerHTML='BADPAGE'}})"""
 
 
+PAGE = {}  # 다른 모듈(synth.wide)이 더하는 쪽 종류: 이름 -> f(r, pool)
+
+
+def turn(pid: str, kind: str) -> bool:
+    """그림을 왼쪽으로 90도 돌려 낼까."""
+    return False
+
+
 def build(pid: str, kind: str, pool) -> tuple[str, str]:
     r = random.Random(int(hashlib.sha1(pid.encode()).hexdigest(), 16))
-    return math_page(r, pool) if kind == "math" else lang_page(r, pool) if kind == "lang" else table_page(kind, r, pool)
+    return PAGE[kind](r, pool) if kind in PAGE else math_page(r, pool) if kind == "math" else lang_page(r, pool) if kind == "lang" else table_page(kind, r, pool)
 
 
 def main() -> None:
@@ -427,7 +435,8 @@ def main() -> None:
         why[r["kind"], bad or "남김"] += 1
         if bad:
             continue
-        r_ = random.Random(r["id"]); pdf[i].render(scale=r_.uniform(1.9, 2.8)).to_pil().convert("RGB").save(out / r["image"]); keep.append(r)
+        r_ = random.Random(r["id"]); im = pdf[i].render(scale=r_.uniform(1.9, 2.8)).to_pil().convert("RGB")
+        (im.rotate(90, expand=True) if turn(r["id"], r["kind"]) else im).save(out / r["image"]); keep.append(r)
     (out / "train.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep))
     print(f"[hard] 남긴 쪽 {len(keep)}/{len(rows)}", dict(why))
 
